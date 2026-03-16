@@ -1,0 +1,84 @@
+body {
+  background-color: #f0f0f0;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* تغيير من 50vh لضمان التوسط في كل الشاشات */
+  margin: 0;
+  direction: rtl;
+  padding: 10px; /* مسافة أمان للشاشات الصغيرة جداً */
+  box-sizing: border-box;
+}
+
+.cal {
+  background-color: rgb(191, 34, 120);
+  border-radius: 10px;
+  padding: 20px;
+  width: 100%; /* اجعلها تأخذ العرض المتاح */
+  max-width: 400px; /* لا تتجاوز هذا العرض في الشاشات الكبيرة */
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  box-sizing: border-box;
+}
+
+.display {
+  background-color: white;
+  color: rgb(191, 34, 120);
+  border: 1px rgb(191, 34, 120) solid;
+  min-height: 80px; /* استخدام min-height بدل height ثابت */
+  font-size: 2em;
+  padding: 15px;
+  width: 100%; /* لتأخذ عرض الحاوية بالكامل */
+  text-align: right;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  overflow-x: auto;
+  box-sizing: border-box; /* لضمان عدم خروج الـ padding عن العرض */
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px; /* زيادة بسيطة للفراغات */
+}
+
+button {
+  padding: 15px 5px; /* زيادة الارتفاع لسهولة الضغط بالإصبع */
+  font-size: 1.1em; /* تكبير الخط قليلاً للجوال */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  box-sizing: border-box;
+  min-width: 0;
+  word-break: break-word;
+  transition: background-color 0.2s ease;
+}
+
+/* تحسين تجربة اللمس للموبايل */
+@media (max-width: 400px) {
+  .buttons {
+    gap: 5px;
+  }
+  button {
+    font-size: 1em;
+    padding: 12px 2px;
+  }
+  .display {
+    font-size: 1.5em;
+  }
+}
+
+button:hover {
+  background-color: rgb(210, 100, 160);
+}
+
+.op { background-color: rgb(158, 215, 251); }
+.num { background-color: white; }
+
+h {
+  font-size: 20px;
+  display: block;
+  text-align: center;
+  color: rgb(151, 39, 100);
+  margin-top: 20px;
+}
